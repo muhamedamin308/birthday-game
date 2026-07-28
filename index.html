@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>One More Stop — Happy 25th, Nour</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Plus+Jakarta+Sans:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+</head>
+
+<body>
+  <div class="particles" id="particles" aria-hidden="true"></div>
+
+  <button class="sound-toggle" id="soundToggle" aria-label="Toggle piano music" title="Play piano music">
+    <span class="icon">♫</span>
+  </button>
+
+  <!-- ===== SCREEN 0: INTRO ===== -->
+  <section class="screen screen-intro active" id="screenIntro">
+    <div class="sky-layer">
+      <div class="blob blob-a"></div>
+      <div class="blob blob-b"></div>
+      <div class="blob blob-c"></div>
+      <div class="blob blob-d"></div>
+    </div>
+    <div class="intro-content">
+      <div class="intro-ring"><span>✦</span></div>
+      <p class="eyebrow">a birthday adventure</p>
+      <h1 class="title">
+        <span class="line">One More</span>
+        <span class="line accent">Stop<span class="dot">.</span></span>
+      </h1>
+      <p class="subtitle">Five years of memories.<br>One question waiting at the end of the trail.</p>
+      <button class="btn-primary" id="btnStart">
+        <span>Begin the journey</span>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+          <path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round" />
+        </svg>
+      </button>
+      <p class="hint">made for Nour · 25 trips around the sun</p>
+    </div>
+  </section>
+
+  <!-- ===== SCREEN 1: MAP ===== -->
+  <section class="screen screen-map" id="screenMap">
+    <div class="map-header">
+      <p class="eyebrow">the route so far</p>
+      <h2>Collect the memories</h2>
+      <p class="map-sub">Tap each stop to unlock a piece of the trail.<br>You need all five before the final question
+        appears.</p>
+      <div class="progress-wrap">
+        <div class="progress-bar">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+        <span class="progress-label" id="progressCount">0 / 5</span>
+      </div>
+    </div>
+
+    <div class="map-trail">
+      <button class="map-stop" data-stop="0">
+        <span class="stop-num">01</span>
+        <span class="stop-title">Who is this Nour?</span>
+        <span class="stop-date">21 July 2021</span>
+        <span class="stop-lock">🔒</span>
+      </button>
+      <button class="map-stop" data-stop="1">
+        <span class="stop-num">02</span>
+        <span class="stop-title">The day you planned</span>
+        <span class="stop-date">11 August 2023</span>
+        <span class="stop-lock">🔒</span>
+      </button>
+      <button class="map-stop" data-stop="2">
+        <span class="stop-num">03</span>
+        <span class="stop-title">Late nights &amp; stories</span>
+        <span class="stop-date">15 January 2024</span>
+        <span class="stop-lock">🔒</span>
+      </button>
+      <button class="map-stop" data-stop="3">
+        <span class="stop-num">04</span>
+        <span class="stop-title">The chance meeting</span>
+        <span class="stop-date">28 June 2025</span>
+        <span class="stop-lock">🔒</span>
+      </button>
+      <button class="map-stop" data-stop="4">
+        <span class="stop-num">05</span>
+        <span class="stop-title">To be continued…</span>
+        <span class="stop-date">still going</span>
+        <span class="stop-lock">🔒</span>
+      </button>
+    </div>
+
+    <button class="btn-next hidden" id="btnToQuestion">
+      <span>The final question awaits</span>
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+        <path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+          stroke-linejoin="round" />
+      </svg>
+    </button>
+  </section>
+
+  <!-- ===== MEMORY MODAL ===== -->
+  <div class="modal" id="memoryModal" aria-hidden="true">
+    <div class="modal-backdrop"></div>
+    <div class="modal-card">
+      <button class="modal-close" id="modalClose" aria-label="Close">×</button>
+      <div class="modal-stamp" id="modalStamp">✧</div>
+      <p class="modal-date" id="modalDate"></p>
+      <h3 class="modal-title" id="modalTitle"></h3>
+      <p class="modal-body" id="modalBody"></p>
+      <div class="modal-mini" id="modalMini"></div>
+      <button class="modal-unlock" id="modalUnlock">Unlock this memory</button>
+    </div>
+  </div>
+
+  <!-- ===== SCREEN 2: QUESTION ===== -->
+  <section class="screen screen-question" id="screenQuestion">
+    <div class="sky-layer">
+      <div class="blob blob-a"></div>
+      <div class="blob blob-b"></div>
+      <div class="blob blob-c"></div>
+    </div>
+    <div class="question-content">
+      <p class="eyebrow">one last stop</p>
+      <h2 class="question-title">Can we meet<br>one day again?</h2>
+      <p class="question-sub">Five years of conversation, late nights, planned days and accidental run-ins.<br>I'm
+        hoping there's still trail left to walk.</p>
+
+      <div class="answer-area" id="answerArea">
+        <button class="btn-maybe" id="btnMaybe">Yes ✨</button>
+        <button class="btn-no" id="btnNo">No</button>
+      </div>
+
+      <div class="mobile-deny" id="mobileDeny" aria-hidden="true">
+        <div class="deny-card">
+          <p class="deny-emoji">😤</p>
+          <h3>That's not acceptable</h3>
+          <p>You know the rules of this adventure.</p>
+          <button class="btn-accept-force" id="btnForceAccept">You have to accept!</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SCREEN 3: CELEBRATION ===== -->
+  <section class="screen screen-celebrate" id="screenCelebrate">
+    <div class="sky-layer">
+      <div class="blob blob-a"></div>
+      <div class="blob blob-b"></div>
+      <div class="blob blob-c"></div>
+      <div class="blob blob-d"></div>
+    </div>
+    <div class="celebrate-content">
+      <p class="eyebrow">the trail continues</p>
+      <h2 class="celebrate-title">Yes.<br>One day.</h2>
+      <p class="celebrate-sub">Whatever the next chapter looks like — I'm hoping I'm in it.</p>
+
+      <div class="letter-preview" id="letterPreview">
+        <p class="letter-line">Five years of <span class="highlight">memories</span>, thousands of messages, countless
+          late nights, and a friendship that has weathered every season.</p>
+        <p class="letter-line">From the first moment I wondered <span class="highlight">"Who is this Nour?"</span> to
+          every conversation that followed — you've been the most understanding, passionate, and genuine person I've
+          ever known.</p>
+        <p class="letter-line">You've been a <span class="highlight">mountain</span> when I needed stability, a <span
+            class="highlight">light</span> when things felt dark, and a constant presence that I've come to cherish more
+          than words can say.</p>
+        <p class="letter-line">Through every planned day, every accidental meeting, every game we played and story we
+          shared — you've been the <span class="highlight">best thing</span> that ever happened to me.</p>
+        <p class="letter-line">Happy 25th birthday, Nour. Here's to many more years of this beautiful journey together.
+          ❤️</p>
+      </div>
+
+      <button class="btn-replay" id="btnReplay">↺ Replay the adventure</button>
+      <p class="foot">made with a lot of love, for your 25th trip around the sun.</p>
+    </div>
+  </section>
+
+
+  <script src="script.js"></script>
+</body>
+
+</html>
